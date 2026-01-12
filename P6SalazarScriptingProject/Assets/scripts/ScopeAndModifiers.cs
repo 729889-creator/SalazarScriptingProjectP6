@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ScopeAndModifiers : MonoBehaviour
+{
+    public int alpha = 5;
+
+    private int beta = 0;
+    private int gamma = 0;
+
+    private AnotherClass myOtherClass;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        alpha = 29;
+        myOtherClass = GetComponent<AnotherClass>();
+        myOtherClass.FruitMachine(alpha, myOtherClass.apples);
+        
+        {
+           
+        }
+    }
+    void Example ()
+    {
+        int pens = 0; // You must define 'pens' and 'crayons' before using them
+        int crayons = 0;
+        int answer;
+        answer = pens * crayons * alpha;
+        Debug.Log(answer);
+    }
+
+
+    // Update is called once per frame
+    void Update()
+    {
+       Debug.Log("alpha is set to : " + alpha);
+    }
+}
